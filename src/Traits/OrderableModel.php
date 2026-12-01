@@ -4,6 +4,7 @@ namespace SleepingOwl\Admin\Traits;
 
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 /**
  * Trait OrderableModel.
@@ -16,7 +17,7 @@ trait OrderableModel
     /**
      * Boot trait.
      */
-    protected static function bootOrderableModel()
+    protected static function bootOrderableModel(): void
     {
         static::creating(function (Model $row) {
             $row->updateOrderFieldOnCreate();
@@ -26,7 +27,7 @@ trait OrderableModel
             $row->updateOrderFieldOnDelete();
         });
 
-        if (in_array("Illuminate\Database\Eloquent\SoftDeletes", trait_uses_recursive(new static()))) {
+        if (in_array(SoftDeletes::class, trait_uses_recursive(static::class), true)) {
             static::restoring(function (Model $row) {
                 $row->updateOrderFieldOnRestore();
             });

@@ -6,11 +6,6 @@ use SleepingOwl\Admin\Model\ModelConfigurationManager;
 
 class ModelConfigurationManagerTest extends TestCase
 {
-    public function tearDown(): void
-    {
-        m::close();
-    }
-
     /**
      * @param  string  $class
      * @return \PHPUnit\Framework\MockObject\MockObject

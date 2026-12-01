@@ -11,11 +11,6 @@ class AdminTest extends TestCase
      */
     private $admin;
 
-    public function tearDown(): void
-    {
-        m::close();
-    }
-
     public function setUp(): void
     {
         parent::setUp();
@@ -83,7 +78,7 @@ class AdminTest extends TestCase
 
     public function test_set_model()
     {
-        $configuration = $this->createMock(\SleepingOwl\Admin\Contracts\ModelConfigurationInterface::class);
+        $configuration = $this->createStub(\SleepingOwl\Admin\Contracts\ModelConfigurationInterface::class);
 
         $this->admin->setModel(TestClass::class, $configuration);
         $this->assertCount(1, $this->admin->getModels());

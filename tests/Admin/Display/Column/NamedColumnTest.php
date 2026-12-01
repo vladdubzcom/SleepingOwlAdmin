@@ -8,11 +8,6 @@ class NamedColumnTest extends TestCase
 {
     use \SleepingOwl\Tests\AssetsTesterTrait;
 
-    public function tearDown(): void
-    {
-        m::close();
-    }
-
     /**
      * @param  string  $name
      * @param  string  $label

@@ -7,11 +7,6 @@ use Mockery as m;
 #[\PHPUnit\Framework\Attributes\CoversMethod(\SleepingOwl\Admin\Form\Element\Password::class, 'getValueFromModel()')]
 class PasswordTest extends \TestCase
 {
-    public function tearDown(): void
-    {
-        m::close();
-    }
-
     /**
      * @throws \SleepingOwl\Admin\Exceptions\Form\FormElementException
      */

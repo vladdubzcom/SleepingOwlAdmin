@@ -99,11 +99,13 @@ class TestCase extends Orchestra\Testbench\TestCase
     }
 
     /**
-     * @return m\MockInterface|\Illuminate\Config\Repository
+     * @return m\MockInterface&\Illuminate\Config\Repository
      */
-    public function getConfigMock()
+    public function getConfigMock(): m\MockInterface
     {
-        return $this->app['config'] = m::mock(\Illuminate\Config\Repository::class);
+        $config = $this->app['config'];
+
+        return $this->app['config'] = m::mock(\Illuminate\Config\Repository::class, [$config->all()])->makePartial();
     }
 
     /**

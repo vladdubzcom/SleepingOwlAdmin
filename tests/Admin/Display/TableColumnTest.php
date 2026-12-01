@@ -9,11 +9,6 @@ class TableColumnTest extends TestCase
 {
     use \SleepingOwl\Tests\AssetsTesterTrait;
 
-    public function tearDown(): void
-    {
-        m::close();
-    }
-
     /**
      * @param  null  $label
      * @return \PHPUnit\Framework\MockObject\MockObject
@@ -186,8 +181,6 @@ class TableColumnTest extends TestCase
         $columns = $this->app['sleeping_owl.table.column'];
 
         foreach ($columns->getAliases() as $class) {
-            $column = $this->createMock($class);
-
             $reflection = new ReflectionClass($class);
 
             if ($reflection->isAbstract()) {
@@ -195,9 +188,8 @@ class TableColumnTest extends TestCase
             }
 
             $property = $reflection->getProperty('view');
-            $property->setAccessible(true);
 
-            $this->assertNotNull($property->getValue($column), $class);
+            $this->assertNotNull($property->getDefaultValue(), $class);
         }
     }
 }

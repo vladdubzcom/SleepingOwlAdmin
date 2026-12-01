@@ -5,11 +5,6 @@ use SleepingOwl\Admin\Form\FormElement;
 
 class FormElementTest extends TestCase
 {
-    public function tearDown(): void
-    {
-        m::close();
-    }
-
     /**
      * @return \PHPUnit\Framework\MockObject\MockObject
      *

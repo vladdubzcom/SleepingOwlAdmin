@@ -5,11 +5,6 @@ use SleepingOwl\Admin\Templates\TemplateDefault;
 
 class TemplateDefaultTest extends TestCase
 {
-    public function tearDown(): void
-    {
-        m::close();
-    }
-
     /**
      * @return SleepingOwl\Admin\Templates\TemplateDefault
      */
@@ -46,9 +41,6 @@ class TemplateDefaultTest extends TestCase
             'test', ['test']
         ));
 
-        $this->tearDown();
-
-        $template = $this->getTemplate();
         $view = m::mock(\Illuminate\View\View::class);
 
         $view->shouldReceive('with')->with(['test', 'template' => $template])->once()->andReturnSelf();
